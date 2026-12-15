@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nightfall – Home</title>
+<meta name="claude:search" content="A console-style gaming home screen with a dark fantasy look. It has a large featured game hero, horizontal game tiles, a left navigation rail, recently played games, friends online, achievements and quick settings. Fully navigable with a gamepad, keyboard or touch, similar to an Xbox or PlayStation dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#07060b;--panel:rgba(22,17,32,.62);--line:rgba(255,255,255,.09);--tx:#ece8f4;--mut:#9a92ad;--gold:#e8c872;--a:#ff7a3c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07060b;--tx:#ece8f4}}
+:root[data-theme="dark"]{--bg:#07060b;--tx:#ece8f4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:400 15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+h1,h2,.logo{font-family:Cinzel,Georgia,serif}
+.app{display:flex;height:100%;transition:filter .3s}
+[data-f]{outline:none;transition:transform .18s,box-shadow .18s,background .18s}
+[data-f]:focus-visible,[data-f]:focus{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a),0 0 26px color-mix(in srgb,var(--a) 70%,transparent)}
+/* side nav */
+.side{width:76px;flex:none;padding:18px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(90deg,#0b0912,rgba(11,9,18,.7));border-right:1px solid var(--line);overflow:hidden;transition:width .25s;z-index:5}
+.side:focus-within,.side:hover{width:224px}
+.logo{font-size:26px;color:var(--gold);padding:4px 14px 18px;text-shadow:0 0 18px var(--a)}
+.nv{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:12px;color:var(--mut);white-space:nowrap}
+.nv i{font-style:normal;font-size:20px;width:20px;text-align:center}
+.nv.on,.nv:focus{color:var(--tx);background:rgba(255,255,255,.07)}
+.nv.on i{color:var(--a);text-shadow:0 0 12px var(--a)}
+.sp{flex:1}
+/* main */
+main{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;padding-bottom:84px}
+.top{position:absolute;right:0;top:env(safe-area-inset-top,0px);z-index:3;display:flex;gap:14px;align-items:center;padding:18px 32px;color:var(--mut);font-size:14px}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:30px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);color:var(--tx)}
+.av{width:28px;height:28px;border-radius:50%;background:conic-gradient(from 200deg,var(--a),#6d3cff,var(--gold),var(--a));flex:none}
+.pad{display:flex;gap:6px;align-items:center}.pad b{width:8px;height:8px;border-radius:50%;background:#555}.pad.on b{background:#5dffb0;box-shadow:0 0 10px #5dffb0}
+.hero{position:relative;min-height:max(420px,62vh);display:flex;align-items:flex-end;overflow:hidden}
+.art,.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art{animation:zoom 22s ease-in-out infinite alternate}
+.art.sw{animation:swap .6s ease-out,zoom 22s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.07)}}@keyframes swap{from{opacity:.2;filter:blur(8px)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,11,.92) 6%,rgba(7,6,11,.35) 55%,transparent),linear-gradient(0deg,var(--bg) 2%,transparent 45%),radial-gradient(60% 70% at 75% 30%,color-mix(in srgb,var(--a) 28%,transparent),transparent)}
+.embers span{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--a);box-shadow:0 0 8px 2px var(--a);opacity:0;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.9}to{transform:translate(var(--dx),-70vh);opacity:0}}
+.hc{position:relative;padding:0 40px 34px;max-width:640px;z-index:2}
+.hc.sw{animation:in .5s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.gen{color:var(--a);font-weight:600;font-size:14px;letter-spacing:.04em}
+h1{font-size:clamp(34px,6vw,68px);line-height:1.02;margin:6px 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.desc{color:#cfc8dd;max-width:50ch}
+.meta{display:flex;gap:18px;margin:14px 0 20px;color:var(--mut);font-size:14px;align-items:center}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;width:120px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--gold))}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 30px;border-radius:12px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn.pri{background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#6d3cff));color:#12080a;border:0;box-shadow:0 8px 30px -8px var(--a)}
+.btn:focus{transform:scale(1.05)}
+section.blk{padding:6px 40px 18px}
+h2{font-size:18px;letter-spacing:.03em;margin:18px 0 12px;color:var(--gold)}
+.rail{display:flex;gap:16px;overflow-x:auto;padding:12px 8px 20px;margin:0 -8px;scroll-snap-type:x proximity;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.tile{flex:none;width:clamp(170px,20vw,240px);aspect-ratio:16/10;border-radius:14px;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line)}
+.tile .art{animation:none}
+.tile:focus,.tile:hover{transform:scale(1.07);z-index:2}
+.tile .lb{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,rgba(5,4,9,.92),transparent);font-weight:600;font-size:14px}
+.tile .bar{position:absolute;left:12px;bottom:6px;width:calc(100% - 24px);height:3px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding:0 40px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);width:100%}
+.row:focus,.row:hover{transform:translateX(4px);background:rgba(255,255,255,.08)}
+.th{width:64px;height:40px;border-radius:8px;overflow:hidden;position:relative;flex:none}
+.row .t{font-weight:600;font-size:14px;line-height:1.3}.row .s{font-size:12.5px;color:var(--mut)}
+.row .bar{width:100%;margin-top:6px;height:3px}.grow{flex:1;min-width:0}
+.fa{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;color:#10091a}
+.fa:after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #14101d;background:var(--st)}
+.gem{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none;background:radial-gradient(circle,var(--c),transparent 75%);box-shadow:inset 0 0 0 1px var(--c),0 0 16px -4px var(--c)}
+/* quick settings */
+.qs{position:absolute;right:0;top:0;bottom:0;width:min(360px,100%);padding:calc(28px + env(safe-area-inset-top,0px)) 24px 24px;background:rgba(12,9,19,.94);border-left:1px solid var(--line);backdrop-filter:blur(18px);z-index:20;animation:slide .25s ease-out;overflow-y:auto}
+.qs[hidden]{display:none}@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.qs h2{margin-top:0}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-radius:12px;width:100%;margin-bottom:6px;background:var(--panel);border:1px solid var(--line)}
+.sw2{width:42px;height:24px;border-radius:14px;background:#3a3447;position:relative;transition:.2s}.sw2:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tg[aria-checked=true] .sw2{background:var(--a)}.tg[aria-checked=true] .sw2:after{left:21px}
+.sl{padding:13px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
+.sl .bar{width:100%;height:6px;margin-top:10px}
+.hints{position:absolute;left:96px;right:20px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:20px;justify-content:center;color:var(--mut);font-size:13px;pointer-events:none}
+.hints kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:rgba(255,255,255,.12);color:var(--tx);font:600 11px Inter,sans-serif;margin-right:6px;padding:0 6px}
+.toast{position:absolute;left:50%;top:calc(24px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);padding:12px 22px;border-radius:30px;background:#1b1527;border:1px solid var(--a);box-shadow:0 0 30px -6px var(--a);z-index:30;transition:transform .35s;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+.calm *{animation:none!important;transition:none!important}.calm .embers{display:none}
+@media (prefers-reduced-motion:reduce){.art,.embers span{animation:none}}
+@media (max-width:1100px){.cols{grid-template-columns:1fr 1fr}.cols>:first-child{grid-column:1/-1}}
+@media (max-width:760px){
+ .app{flex-direction:column-reverse}
+ .side{width:100%!important;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);justify-content:space-around}
+ .logo,.sp,.nv span{display:none}.nv{padding:10px 12px}.nv i{font-size:22px}
+ .hints{display:none}.cols{grid-template-columns:1fr;padding:0 18px}section.blk{padding:6px 18px}.hc{padding:0 18px 24px}
+ .top{padding:12px 16px}.top .pad,.top .clk{display:none}main{padding-bottom:20px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <nav class="side" aria-label="Main menu">
+  <div class="logo">❖</div>
+  <button class="nv on" data-f data-go="top"><i>⌂</i><span>Home</span></button>
+  <button class="nv" data-f data-go="library"><i>▣</i><span>Library</span></button>
+  <button class="nv" data-f data-go="store"><i>✦</i><span>Store</span></button>
+  <button class="nv" data-f data-go="friends"><i>☗</i><span>Friends</span></button>
+  <button class="nv" data-f data-go="ach"><i>♛</i><span>Achievements</span></button>
+  <div class="sp"></div>
+  <button class="nv" data-f data-go="settings"><i>⚙</i><span>Quick settings</span></button>
+ </nav>
+ <main id="main">
+  <div class="top"><span class="pad" id="pad"><b></b><span id="padt">No controller</span></span><span class="clk" id="clk"></span><div class="chip"><span class="av"></span>Seraph_17</div></div>
+  <section class="hero" id="top">
+   <div class="art" id="hart"></div><div class="shade"></div><div class="embers" id="emb"></div>
+   <div class="hc" id="hc">
+    <div class="gen" id="hg"></div><h1 id="ht"></h1><p class="desc" id="hd"></p>
+    <div class="meta"><span id="hm"></span><div class="bar"><i id="hb"></i></div></div>
+    <div class="btns"><button class="btn pri" data-f id="play">Play</button><button class="btn" data-f id="more">Details</button></div>
+   </div>
+  </section>
+  <section class="blk" id="library"><h2>Your library</h2><div class="rail" id="rail"></div></section>
+  <div class="cols">
+   <section id="recent"><h2>Recently played</h2><div class="list" id="rl"></div></section>
+   <section id="ach"><h2>Achievements</h2><div class="list" id="al"></div></section>
+   <section id="friends"><h2>Friends online</h2><div class="list" id="fl"></div></section>
+  </div>
+ </main>
+ <aside class="qs" id="qs" hidden aria-label="Quick settings">
+  <h2>Quick settings</h2>
+  <button class="tg" data-f role="switch" aria-checked="true" data-k="embers">Ambient embers<span class="sw2"></span></button>
+  <button class="tg" data-f role="switch" aria-checked="false" data-k="calm">Reduce motion<span class="sw2"></span></button>
+  <button class="tg" data-f role="switch" aria-checked="true" data-k="rumble">Controller vibration<span class="sw2"></span></button>
+  <button class="tg" data-f role="switch" aria-checked="false" data-k="subs">Subtitles<span class="sw2"></span></button>
+  <div class="sl" data-f data-slider="bright" tabindex="0" role="slider" aria-label="Brightness" aria-valuenow="80">Brightness<div class="bar"><i style="width:80%"></i></div></div>
+  <div class="sl" data-f data-slider="vol" tabindex="0" role="slider" aria-label="Volume" aria-valuenow="60">Volume<div class="bar"><i style="width:60%"></i></div></div>
+  <button class="btn" data-f id="qclose" style="margin-top:14px;width:100%;text-align:center">Close</button>
+ </aside>
+ <div class="hints" id="hints"><span><kbd>A</kbd>Select</span><span><kbd>B</kbd>Back</span><span><kbd>Y</kbd>Quick settings</span><span><kbd>✥</kbd>Move</span></div>
+ <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+const G=[
+{n:"Ashen Crown",g:"Action RPG",h:18,h2:28,a:"#ff7a3c",d:"Reclaim a burned throne from the ash. Every oath you break feeds the flame.",p:62,t:48,x:112},
+{n:"Hollow Saints",g:"Soulslike",h:265,h2:290,a:"#a78bfa",d:"Pilgrims of a dead faith walk the drowned cathedral. Few return unchanged.",p:21,t:14,x:48},
+{n:"Nightbloom",g:"Adventure",h:300,h2:330,a:"#f472b6",d:"A garden that only wakes under the moon hides the last living spirit.",p:88,t:31,x:128},
+{n:"Gravewarden",g:"Dungeon crawler",h:150,h2:170,a:"#4ade80",d:"Keep the dead where they belong. Descend, seal, survive the long dark.",p:35,t:22,x:80},
+{n:"Ember Reliquary",g:"Co-op action",h:8,h2:40,a:"#fb923c",d:"Four wardens carry a dying star through the black forge of the world.",p:9,t:6,x:30},
+{n:"Veil of Thorns",g:"Stealth",h:340,h2:10,a:"#fb7185",d:"Slip between the briars of a cursed court and unmake a queen in silence.",p:74,t:27,x:100},
+{n:"Cinder Oath",g:"Tactics",h:205,h2:230,a:"#38bdf8",d:"Command the last legion across frozen ruins. Each fallen knight is remembered.",p:46,t:39,x:60},
+{n:"The Pale Court",g:"Narrative",h:45,h2:55,a:"#e8c872",d:"Seven lords, one crown, and a candle that shows what each of them hides.",p:3,t:2,x:140}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function art(g,p,i){const f=i%2?' transform="translate(160 0) scale(-1 1)"':'';
+return `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${p}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${g.h},55%,9%)"/><stop offset=".68" stop-color="hsl(${g.h2},65%,30%)"/><stop offset="1" stop-color="hsl(${g.h},50%,8%)"/></linearGradient><radialGradient id="${p}m"><stop offset="0" stop-color="hsl(${g.h2},90%,80%)" stop-opacity=".9"/><stop offset="1" stop-color="hsl(${g.h2},90%,60%)" stop-opacity="0"/></radialGradient></defs><rect width="160" height="90" fill="url(#${p}s)"/><circle cx="${g.x}" cy="30" r="30" fill="url(#${p}m)"/><circle cx="${g.x}" cy="30" r="9" fill="hsl(${g.h2},90%,90%)"/><g${f}><path d="M0 90V58L18 52 30 60 52 44 70 56 96 46 120 58 140 50 160 60V90Z" fill="hsl(${g.h},35%,13%)"/><path d="M0 90V70L10 66 16 40 19 18 22 40 28 66 44 70 52 62 60 36 62 22 64 36 70 62 96 68 108 66 114 48 117 34 120 48 126 66 150 72 160 68V90Z" fill="hsl(${g.h},40%,4%)"/></g></svg>`}
+const root=document.documentElement;let cur=0;
+function setHero(i){if(i===cur&&$('#ht').textContent)return;cur=i;const g=G[i];root.style.setProperty('--a',g.a);
+ const a=$('#hart');a.innerHTML=art(g,'h',i);a.classList.remove('sw');void a.offsetWidth;a.classList.add('sw');
+ const c=$('#hc');c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');
+ $('#hg').textContent=g.g;$('#ht').textContent=g.n;$('#hd').textContent=g.d;
+ $('#hm').textContent=g.t+' hrs played · '+g.p+'% complete';$('#hb').style.width=g.p+'%';
+ $('#play').textContent=g.p>0?'Continue':'Play'}
+$('#rail').innerHTML=G.map((g,i)=>`<button class="tile" data-f data-i="${i}" aria-label="${g.n}"><div class="art">${art(g,'t'+i,i)}</div><div class="lb">${g.n}</div><div class="bar"><i style="width:${g.p}%"></i></div></button>`).join('');
+const ago=['2 hours ago','Yesterday','3 days ago','Last week'];
+$('#rl').innerHTML=[0,3,1,5].map((k,j)=>{const g=G[k];return `<button class="row" data-f data-i="${k}"><span class="th"><span class="art" style="animation:none">${art(g,'r'+k,k)}</span></span><span class="grow"><div class="t">${g.n}</div><div class="s">${ago[j]} · ${g.t} hrs</div><div class="bar"><i style="width:${g.p}%"></i></div></span></button>`}).join('');
+const AC=[["⚔","Oathbreaker","Defeat the Ash Regent","0.8% of players","#ff7a3c"],["☾","Moonlit path","Wake every bloom in Nightbloom","4.2% of players","#f472b6"],["✧","Sealed forever","Lock 100 crypts in Gravewarden","11% of players","#4ade80"],["♛","First flame","Light your first bonfire","63% of players","#e8c872"]];
+$('#al').innerHTML=AC.map(a=>`<button class="row" data-f data-toast="${a[1]} · ${a[3]}" style="--c:${a[4]}"><span class="gem">${a[0]}</span><span class="grow"><div class="t">${a[1]}</div><div class="s">${a[2]}</div></span><span class="s">${a[3].split(' ')[0]}</span></button>`).join('');
+const FR=[["Morrigan","Playing Hollow Saints","#4ade80","#c4b5fd"],["Vex","Playing Ashen Crown","#4ade80","#fdba74"],["Thorne","Online","#4ade80","#7dd3fc"],["Ilsa","Away · 14 min","#facc15","#f9a8d4"],["Kaelen","Playing Cinder Oath","#4ade80","#86efac"]];
+$('#fl').innerHTML=FR.map(f=>`<button class="row" data-f data-toast="Invite sent to ${f[0]}"><span class="fa" style="background:${f[3]};--st:${f[2]}">${f[0][0]}</span><span class="grow"><div class="t">${f[0]}</div><div class="s">${f[1]}</div></span></button>`).join('');
+// embers
+$('#emb').innerHTML=Array.from({length:22},()=>`<span style="left:${Math.random()*100}%;--dx:${(Math.random()*120-60)|0}px;animation-duration:${6+Math.random()*9}s;animation-delay:${-Math.random()*12}s"></span>`).join('');
+// toast
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function rumble(){if(!set.rumble)return;const p=navigator.getGamepads?.()[pidx];p?.vibrationActuator?.playEffect?.('dual-rumble',{duration:60,strongMagnitude:.3,weakMagnitude:.3}).catch(()=>{})}
+// settings
+const set={embers:true,calm:false,rumble:true,subs:false,bright:80,vol:60};
+function openQS(){$('#qs').hidden=false;$('#qs .tg').focus()}
+function closeQS(){$('#qs').hidden=true;($('[data-go=settings]')).focus()}
+$$('.tg').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);set[k]=v;
+ if(k==='calm')document.body.classList.toggle('calm',v);if(k==='embers')$('#emb').style.display=v?'':'none'});
+function slide(el,d){const k=el.dataset.slider;set[k]=Math.max(10,Math.min(100,set[k]+d*10));el.querySelector('i').style.width=set[k]+'%';el.setAttribute('aria-valuenow',set[k]);
+ if(k==='bright')$('#app').style.filter='brightness('+(.4+set.bright/100*.7)+')'}
+$$('.sl').forEach(s=>s.onclick=e=>{const r=s.getBoundingClientRect();set[s.dataset.slider]=Math.round((e.clientX-r.left)/r.width*10)*10||10;slide(s,0)});
+$('#qclose').onclick=closeQS;
+// nav + actions
+$$('.nv').forEach(b=>b.onclick=()=>{const k=b.dataset.go;
+ if(k==='settings')return openQS();if(k==='store')return toast('Store opens here');
+ $$('.nv').forEach(n=>n.classList.toggle('on',n===b));$('#'+k).scrollIntoView({behavior:'smooth',block:'start'});
+ if(k!=='top'){const f=$('#'+k+' [data-f]');f&&setTimeout(()=>f.focus({preventScroll:true}),350)}});
+function launch(i){toast('Launching '+G[i].n+'…');rumble()}
+$('#play').onclick=()=>launch(cur);$('#more').onclick=()=>toast(G[cur].n+' · '+G[cur].g+' · '+G[cur].p+'% complete');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast);const g=e.target.closest('.tile,.row[data-i]');if(g)launch(+g.dataset.i)});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-i]');if(t)setHero(+t.dataset.i);
+ if(e.target.matches('.tile'))e.target.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ else if(e.target.closest('main'))e.target.scrollIntoView({block:'nearest',behavior:'smooth'})});
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.tile');if(t)setHero(+t.dataset.i)});
+// spatial navigation
+function pool(){const q=$('#qs');return $$(q.hidden?'[data-f]':'#qs [data-f]').filter(e=>e.offsetParent)}
+function move(d){const el=document.activeElement;
+ if(!el||!el.matches('[data-f]')){const f=pool().find(e=>e.id==='play')||pool()[0];f&&f.focus();return}
+ if(el.dataset.slider&&(d==='L'||d==='R')){slide(el,d==='R'?1:-1);return}
+ const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+ for(const c of pool()){if(c===el)continue;const b=c.getBoundingClientRect(),x=b.left+b.width/2-cx,y=b.top+b.height/2-cy;
+  const m={L:-x,R:x,U:-y,D:y}[d],o=(d==='L'||d==='R')?Math.abs(y):Math.abs(x);if(m<8)continue;const s=m+o*2.2;if(s<bs){bs=s;best=c}}
+ if(best){best.focus();rumble()}}
+const KM={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'};
+addEventListener('keydown',e=>{if(KM[e.key]){e.preventDefault();move(KM[e.key])}
+ else if(e.key==='Escape'||e.key==='Backspace')back();else if(e.key==='s'||e.key==='S')$('#qs').hidden?openQS():closeQS()});
+function back(){if(!$('#qs').hidden)closeQS();else{$('[data-go=top]').click();$('#play').focus()}}
+// gamepad
+let pidx=-1,last=0,prev={};
+function poll(t){const pads=navigator.getGamepads?navigator.getGamepads():[];const p=[...pads].find(x=>x&&x.connected);
+ if(p){if(pidx!==p.index){pidx=p.index;$('#pad').classList.add('on');$('#padt').textContent='Controller';toast('Controller connected')}
+  const B=i=>p.buttons[i]&&p.buttons[i].pressed,ax=p.axes;let d=null;
+  if(B(14)||ax[0]<-.6)d='L';else if(B(15)||ax[0]>.6)d='R';else if(B(12)||ax[1]<-.6)d='U';else if(B(13)||ax[1]>.6)d='D';
+  if(d&&t-last>(prev.d===d?150:300)){move(d);last=t;prev.d=d}if(!d)prev.d=null;
+  const edge=(i,fn)=>{const v=B(i);if(v&&!prev[i])fn();prev[i]=v};
+  edge(0,()=>{const e=document.activeElement;e&&e.matches('[data-f]')?e.click():move('D')});edge(1,back);edge(3,()=>$('#qs').hidden?openQS():closeQS());
+  edge(4,()=>$('#main').scrollBy({top:-300,behavior:'smooth'}));edge(5,()=>$('#main').scrollBy({top:300,behavior:'smooth'}))}
+ else if(pidx>-1){pidx=-1;$('#pad').classList.remove('on');$('#padt').textContent='No controller'}
+ requestAnimationFrame(poll)}
+requestAnimationFrame(poll);
+function clock(){$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}clock();setInterval(clock,30000);
+setHero(0);$('#play').focus({preventScroll:true});
+</script>
+</body>
+</html>
